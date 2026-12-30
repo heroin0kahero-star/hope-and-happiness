@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #06243B;
+  --color-navy-soft: #123854;
+  --color-cream: #FFFDF6;
+  --color-cream-warm: #F9F3E3;
+  --color-sunshine: #F8D94A;
+  --color-sunshine-soft: #FDF2B8;
+  --color-fresh: #77B85A;
+  --color-fresh-soft: #DCEFD2;
+  --color-coral: #FF806B;
+  --color-coral-soft: #FFE0DA;
+  --color-sky: #8CCCEB;
+  --color-sky-soft: #DCF0FA;
+  --color-lavender: #B9A9E8;
+  --color-lavender-soft: #E9E3FA;
+
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FFFDF6;
+    color: #06243B;
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #FFFDF6;
+    color: #06243B;
+    font-family: var(--font-body);
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid #FF806B;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Gentle studio float animations for decorative SVG accents */
+@keyframes studioFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(3deg);
+  }
+}
+
+@keyframes studioFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6px, -8px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes gentleSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float {
+  animation: studioFloat 6.5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: studioFloatSlow 9s ease-in-out infinite;
+}
+
+.animate-gentle-spin {
+  animation: gentleSpin 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow,
+  .animate-gentle-spin {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom Cursor 017 container only on hover-capable fine pointers */
+.has-custom-cursor,
+.has-custom-cursor a,
+.has-custom-cursor button {
+  cursor: none;
+}
+
+.has-custom-cursor input,
+.has-custom-cursor textarea,
+.has-custom-cursor select {
+  cursor: text;
+}
+
+/* Subtle paper texture dot pattern for editorial warmth */
+.studio-dots {
+  background-image: radial-gradient(rgba(6, 36, 59, 0.08) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
+}
+
+.studio-dots-light {
+  background-image: radial-gradient(rgba(255, 253, 246, 0.14) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+}
+
+/* Soft studio elevation */
+.shadow-studio {
+  box-shadow: 0 20px 50px -22px rgba(6, 36, 59, 0.16);
+}
+
+.shadow-nav {
+  box-shadow: 0 14px 40px -16px rgba(6, 36, 59, 0.18);
+}
+
+/* Progressive blur fallback when WebGL is inactive */
+.prog-blur-fallback {
+  transition: filter 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hidden scrollbar helper for horizontal touch carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
